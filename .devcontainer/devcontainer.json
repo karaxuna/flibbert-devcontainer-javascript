@@ -1,0 +1,17 @@
+{
+    "name": "Flibbert AssemblyScript Dev Container",
+    "build": {
+        "dockerfile": "../Dockerfile",
+        "context": ".."
+    },
+    "workspaceFolder": "/usr/src/app",
+    "customizations": {
+        "vscode": {
+            "settings": {}
+        }
+    },
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/usr/src/app,type=bind,consistency=cached"
+    ],
+    "postStartCommand": "bash -c /usr/local/bin/sync-watch.sh"
+}
